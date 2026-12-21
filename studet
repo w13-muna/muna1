@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initialscale=1.0">
+ <title>Student Grade Calculator</title>
+ <style>
+ 
+ body {
+EGCO2130-IWD
+7
+ font-family: Arial, sans-serif;
+ background-color: #f2f5fa;
+ margin: 0;
+ padding: 0;
+ }
+ 
+ .header {
+ background-color: #003b71;
+ color: white;
+ text-align: center;
+ padding: 25px;
+ }
+ .header img {
+ width: 90px;
+ height: auto;
+ margin-bottom: 10px;
+ }
+ .header h1 {
+EGCO2130-IWD
+8
+ margin: 5px;
+ }
+ 
+ .container {
+ background-color: white;
+ width: 350px;
+ max-width: calc(100% - 60px);
+ margin: 40px auto;
+ padding: 25px;
+ border-radius: 10px;
+ box-shadow: 0 2px 8px #ccc;
+ }
+ .container h2 {
+ text-align: center;
+ color: #003b71;
+ }
+ 
+ label {
+EGCO2130-IWD
+9
+ display: block;
+ margin-top: 15px;
+ font-weight: bold;
+ }
+ 
+ input {
+ width: 100%;
+ padding: 10px;
+ margin-top: 5px;
+ border: 1px solid #ccc;
+ border-radius: 5px;
+ box-sizing: border-box;
+ }
+ 
+ button {
+ background-color: #007acc;
+ color: white;
+ padding: 12px;
+ margin-top: 20px;
+EGCO2130-IWD
+10
+ width: 100%;
+ border: none;
+ border-radius: 5px;
+ cursor: pointer;
+ font-size: 16px;
+ }
+ button:hover {
+ background-color: #005f99;
+ }
+ #result {
+ text-align: center;
+ font-weight: bold;
+ margin-top: 20px;
+ line-height: 2;
+ color: #003b71;
+ }
+ footer {
+ text-align: center;
+EGCO2130-IWD
+11
+ background-color: #003b71;
+ color: white;
+ padding: 15px;
+ margin-top: 40px;
+ }
+ </style>
+</head>
+<body>
+ <!-- Header Section -->
+ <div class="header">
+ <img 
+src="https://upload.wikimedia.org/wikipedia/commons/5/53/UTAS_Logo_%
+28Oman%29.png"
+ alt="UTAS Logo">
+ <h1>University of Technology</h1>
+ <h2>and Applied Sciences - Salalah</h2>
+EGCO2130-IWD
+12
+ <h2>Student Grade Calculator</h2>
+ </div>
+ <!-- Student Form Section -->
+ <div class="container">
+ <h2>Enter Student Information</h2>
+ <label>Student Name:</label>
+ <input type="text" id="name" placeholder="Enter your name">
+ <label>Subject:</label>
+ <input type="text" id="subject" placeholder="Enter subject name">
+ <label>Marks:</label>
+ <input type="number" id="marks"
+ placeholder="Enter marks (0-100)"
+ min="0" max="100">
+EGCO2130-IWD
+13
+ <button onclick="calculateGrade()">
+ Calculate Grade
+ </button>
+ <p id="result"></p>
+ </div>
+ <!-- JavaScript Section -->
+ <script>
+ function calculateGrade() {
+ let name = document.getElementById("name").value.trim();
+ let subject = document.getElementById("subject").value.trim();
+ let marksInput = document.getElementById("marks").value;
+EGCO2130-IWD
+14
+ let marks = Number(marksInput);
+ let grade;
+ // Check Empty Fields
+ if (name === "" || subject === "" || marksInput === "") {
+ alert("Please fill in all fields.");
+ return;
+ }
+ // Check Marks Range
+ if (marks < 0 || marks > 100) {
+ alert("Please enter marks between 0 and 100.");
+ return;
+ }
+EGCO2130-IWD
+15
+ // Calculate Grade
+ if (marks >= 85) {
+ grade = "Excellent";
+ }
+ else if (marks >= 60) {
+ grade = "Good";
+ }
+ else {
+ grade = "Needs Improvement";
+ }
+EGCO2130-IWD
+16
+ // Display Result
+ document.getElementById("result").innerHTML =
+ "Student Name: " + name +
+ "<br>Subject: " + subject +
+ "<br>Marks: " + marks +
+ "<br>Grade: " + grade;
+ }
+ </script>
+ <!-- Footer Section -->
+ <footer>
+ <p>© 2025 Student Grade Calculator</p>
+ University of Technology and Applied Sciences - Salalah
+EGCO2130-IWD
+17
+ </footer>
+</body>
+</html>
