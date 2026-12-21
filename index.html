@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Omani Students Practice</title>
+
+    <style>
+        body{
+            background-color: lightblue;
+            text-align: center;
+            font-family: Arial;
+            margin-top: 60px;
+        }
+
+        h1{
+            color: darkgreen;
+        }
+
+        p{
+            font-size: 20px;
+        }
+
+        button{
+            background-color: red;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+        }
+
+        button:hover{
+            background-color: darkgreen;
+        }
+
+        #msg{
+            margin-top: 20px;
+            color: blue;
+            font-size: 22px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Welcome  Students</h1>
+
+    <p>HTML CSS JavaScript Practice</p>
+
+    <button onclick="showMessage()">Click Here</button>
+
+    <div id="msg"></div>
+
+    <script>
+        function showMessage(){
+            document.getElementById("msg").innerHTML =
+            "Keep Learning and Shine Bright!";
+        }
+    </script>
+
+</body>
+</html>
